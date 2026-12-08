@@ -26,7 +26,8 @@ docs = loader.load()
 # print(type(docs))
 
 emb = BedrockEmbeddings(
-    model_id= os.getenv("BEDROCK_EMBEDDING_ID")
+    model_id= os.getenv("BEDROCK_EMBEDDING_ID"),
+    credentials_profile_name='my-bedrock'
 )
 splitter = RecursiveCharacterTextSplitter(
     chunk_size=300, chunk_overlap=50
